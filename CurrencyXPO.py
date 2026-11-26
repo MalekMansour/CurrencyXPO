@@ -5,7 +5,6 @@ import random
 import time
 import threading
 
-# System Styling Config
 ctk.set_appearance_mode("dark")
 BG_COLOR = "#0A0A0A"        
 TEXT_WHITE = "#FFFFFF"    
