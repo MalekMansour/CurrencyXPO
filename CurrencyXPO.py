@@ -7,14 +7,13 @@ import threading
 
 # System Styling Config
 ctk.set_appearance_mode("dark")
-BG_COLOR = "#0A0A0A"        # Deep Terminal Black
-TEXT_WHITE = "#FFFFFF"      # Pure White Labels
-NEON_GREEN = "#00FF66"      # Profit / Value Up
-NEON_RED = "#FF3333"        # Expense / Value Down
-NEON_HIGHLIGHT = "#FFFF00"  # Flash Highlight Yellow
-PANEL_DARK = "#121212"      # High-Contrast Component Gray
+BG_COLOR = "#0A0A0A"        
+TEXT_WHITE = "#FFFFFF"    
+NEON_GREEN = "#00FF66"     
+NEON_RED = "#FF3333"        
+NEON_HIGHLIGHT = "#FFFF00"  
+PANEL_DARK = "#121212"      
 
-# 3-Letter Clean ISO Country Identifiers & Full Names Matrix
 ALPHA3 = {
     "USD": ("USA", "United States Dollar"), "EUR": ("EUR", "Euro Zone"), "GBP": ("GBR", "Great Britain Pound"), 
     "JPY": ("JPN", "Japan Yen"), "CAD": ("CAN", "Canada Dollar"), "AUD": ("AUS", "Australia Dollar"), 
@@ -49,7 +48,6 @@ class CurrencyXPO(ctk.CTk):
         self.geometry("1400x850")
         self.configure(fg_color=BG_COLOR)
         
-        # Base Master Currencies Profile List
         self.currencies = sorted(list(ALPHA3.keys()))
         self.rates = {c: round(random.uniform(0.5, 150.0), 2) for c in self.currencies}
         self.rates["USD"] = 1.00
@@ -57,7 +55,6 @@ class CurrencyXPO(ctk.CTk):
         self.purchase_history = []
         self.wishlist = []
 
-        # Top Header Bar
         self.header_frame = ctk.CTkFrame(self, fg_color=PANEL_DARK, height=55, corner_radius=0)
         self.header_frame.pack(side="top", fill="x")
         
@@ -75,20 +72,17 @@ class CurrencyXPO(ctk.CTk):
         self.dashboard_grid.grid_columnconfigure(1, weight=52)
         self.dashboard_grid.grid_rowconfigure(0, weight=1)
 
-        # Left Stack Container
         self.left_column = ctk.CTkFrame(self.dashboard_grid, fg_color=BG_COLOR)
         self.left_column.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
         self.left_column.grid_columnconfigure(0, weight=1)
         self.left_column.grid_rowconfigure(0, weight=48) 
         self.left_column.grid_rowconfigure(1, weight=52) 
 
-        # Sub-Module Initializations
         self.setup_calc_module()
         self.setup_vault_module()
         self.setup_log_module()
         self.setup_marquee_bar()
         
-        # Async Network Engine Booting
         threading.Thread(target=self.fetch_live_rates, daemon=True).start()
         
         self.update_live_market_log()
@@ -111,7 +105,6 @@ class CurrencyXPO(ctk.CTk):
         except Exception:
             self.stats_label.configure(text="[VOLATILITY: SIMULATED]  [ACTIVE CORES: 4]  [SYNC: LOCAL]", text_color=NEON_RED)
 
-    # ---------------- CALCULATOR MODULE (TOP LEFT) ----------------
     def setup_calc_module(self):
         calc_frame = ctk.CTkFrame(self.left_column, fg_color=PANEL_DARK, border_color="#222222", border_width=1)
         calc_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
@@ -119,7 +112,6 @@ class CurrencyXPO(ctk.CTk):
         lbl = ctk.CTkLabel(calc_frame, text="[ GLOBAL CROSS-EXCHANGE GRAPH ]", font=("Courier New", 14, "bold"), text_color=TEXT_WHITE)
         lbl.pack(anchor="w", padx=15, pady=(10, 5))
         
-        # Row 1: Source Selector Entry Filter Tools
         filter_row = ctk.CTkFrame(calc_frame, fg_color="transparent")
         filter_row.pack(fill="x", padx=15, pady=2)
         
@@ -132,14 +124,12 @@ class CurrencyXPO(ctk.CTk):
         self.from_curr = ctk.CTkOptionMenu(filter_row, values=[], fg_color=BG_COLOR, button_color="#222222", font=("Courier New", 11), width=140, height=28)
         self.from_curr.pack(side="left")
         
-        # Row 2: Computation Entry Controls & Grid Matrix Target Highlight Tracker Entry
         input_row = ctk.CTkFrame(calc_frame, fg_color="transparent")
         input_row.pack(fill="x", padx=15, pady=5)
         
         self.amount_entry = ctk.CTkEntry(input_row, placeholder_text="Enter Amount...", fg_color=BG_COLOR, text_color=TEXT_WHITE, font=("Courier New", 12), height=28, width=130)
         self.amount_entry.pack(side="left", padx=(0, 5))
         
-        # Highlight entry variables targeting output window values directly
         self.highlight_var = tk.StringVar()
         self.highlight_var.trace_add("write", lambda *args: self.apply_matrix_highlights())
         
@@ -149,7 +139,6 @@ class CurrencyXPO(ctk.CTk):
         calc_btn = ctk.CTkButton(input_row, text="COMPUTE MATRIX", fg_color=NEON_GREEN, text_color=BG_COLOR, font=("Courier New", 12, "bold"), width=130, height=28, command=self.perform_calculation)
         calc_btn.pack(side="left")
         
-        # Raw text element base engine mapping custom UI tags
         self.calc_output = tk.Text(calc_frame, bg=BG_COLOR, fg=TEXT_WHITE, font=("Courier New", 11), bd=1, relief="solid", highlightthickness=0)
         self.calc_output.pack(fill="both", expand=True, padx=15, pady=(5, 15))
         self.calc_output.tag_config("HIGHLIGHT_MARKER", foreground=NEON_HIGHLIGHT, font=("Courier New", 11, "bold"))
@@ -209,7 +198,6 @@ class CurrencyXPO(ctk.CTk):
                 
             self.calc_output.configure(state="disabled")
             
-            # Apply any existing entries inside highlight tracking bars right away
             self.apply_matrix_highlights()
         except ValueError:
             self.calc_output.configure(state="normal")
@@ -218,30 +206,25 @@ class CurrencyXPO(ctk.CTk):
             self.calc_output.configure(state="disabled")
 
     def apply_matrix_highlights(self):
-        # Clear legacy highlights first
         self.calc_output.tag_remove("HIGHLIGHT_MARKER", "1.0", "end")
         
         raw_highlight_input = self.highlight_var.get().lower().strip()
         if not raw_highlight_input:
             return
             
-        # Parse targets (splits by space character tags, handling 'cad usd tun')
         target_tokens = [token.strip() for token in raw_highlight_input.split(" ") if token.strip()]
         
         self.calc_output.configure(state="normal")
         for token in target_tokens:
             start_index = "1.0"
             while True:
-                # Seek index instances matching target symbols or ISO codes
                 pos = self.calc_output.search(token, start_index, stopindex="end", nocase=True)
                 if not pos:
                     break
                 
-                # Determine structural boundaries for highlighting
                 line, col = pos.split('.')
                 line_end = f"{line}.end"
                 
-                # Find start of line and color the exact 26-character layout block row item
                 col_int = int(col)
                 start_block = max(0, (col_int // 26) * 26)
                 
@@ -253,7 +236,6 @@ class CurrencyXPO(ctk.CTk):
                 
         self.calc_output.configure(state="disabled")
 
-    # ---------------- VAULT & LEDGER MODULE (BOTTOM LEFT) ----------------
     def setup_vault_module(self):
         vault_frame = ctk.CTkFrame(self.left_column, fg_color=PANEL_DARK, border_color="#222222", border_width=1)
         vault_frame.grid(row=1, column=0, sticky="nsew")
@@ -346,7 +328,6 @@ class CurrencyXPO(ctk.CTk):
             
         self.after(600, self.update_live_market_log)
 
-    # ---------------- FOOTER TICKER MARQUEE ----------------
     def setup_marquee_bar(self):
         self.marquee_frame = ctk.CTkFrame(self, fg_color=PANEL_DARK, height=35, corner_radius=0)
         self.marquee_frame.pack(side="bottom", fill="x")
