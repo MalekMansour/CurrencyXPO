@@ -63,7 +63,6 @@ class CurrencyXPO(ctk.CTk):
         self.stats_label = ctk.CTkLabel(self.header_frame, text="[VOLATILITY: NORMAL]  [ACTIVE CORES: 8]  [SYNC: CONNECTING]", font=("Courier New", 12, "bold"), text_color="#666666")
         self.stats_label.pack(side="right", padx=20, pady=12)
         
-        # Main Layout Dashboard Grid splitting Left Panels vs Right Log Terminal
         self.dashboard_grid = ctk.CTkFrame(self, fg_color=BG_COLOR, corner_radius=0)
         self.dashboard_grid.pack(side="top", fill="both", expand=True, padx=15, pady=10)
         
