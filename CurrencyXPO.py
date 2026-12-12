@@ -258,22 +258,6 @@ class CurrencyXPO(ctk.CTk):
         s_frame = ctk.CTkFrame(vault_frame, fg_color="transparent")
         s_frame.grid(row=0, column=1, sticky="nsew", padx=10, pady=10)
         
-        ctk.CTkLabel(s_frame, text="🟩 [ ASSET TARGET VAULT ]", font=("Courier New", 13, "bold"), text_color=NEON_GREEN).pack(anchor="w")
-        self.save_entry = ctk.CTkEntry(s_frame, placeholder_text="Target Allocation Target", fg_color=BG_COLOR, height=25, font=("Courier New", 11))
-        self.save_entry.pack(fill="x", pady=2)
-        self.target_entry = ctk.CTkEntry(s_frame, placeholder_text="Total Capital Needed", fg_color=BG_COLOR, height=25, font=("Courier New", 11))
-        self.target_entry.pack(fill="x", pady=2)
-        
-        ctk.CTkButton(s_frame, text="COMMIT TARGET", fg_color=NEON_GREEN, text_color=BG_COLOR, font=("Courier New", 11, "bold"), height=25, command=self.add_wishlist).pack(fill="x", pady=4)
-        self.wishlist_box = ctk.CTkTextbox(s_frame, fg_color=BG_COLOR, font=("Courier New", 11))
-        self.wishlist_box.pack(fill="both", expand=True)
-
-    def add_purchase(self):
-        if self.item_entry.get() and self.cost_entry.get():
-            self.purchase_history.append(f"[-] DEBIT // {self.item_entry.get()}: {self.cost_entry.get()}")
-            self.purchase_box.delete("1.0", "end")
-            self.purchase_box.insert("end", "\n".join(self.purchase_history))
-            self.item_entry.delete(0, 'end'); self.cost_entry.delete(0, 'end')
 
     def add_wishlist(self):
         if self.save_entry.get() and self.target_entry.get():
