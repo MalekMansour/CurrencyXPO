@@ -98,7 +98,7 @@ class CurrencyXPO(ctk.CTk):
                         self.currencies.append(currency)
                 
                 self.currencies.sort()
-                self.filter_options()  # Sync menu layout list variables safely
+                self.filter_options()  
                 self.stats_label.configure(text="[VOLATILITY: REALTIME]  [ACTIVE CORES: 8]  [SYNC: SECURE]", text_color=NEON_GREEN)
         except Exception:
             self.stats_label.configure(text="[VOLATILITY: SIMULATED]  [ACTIVE CORES: 4]  [SYNC: LOCAL]", text_color=NEON_RED)
