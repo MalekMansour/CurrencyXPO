@@ -66,6 +66,20 @@ class CurrencyXPO(ctk.CTk):
         self.dashboard_grid = ctk.CTkFrame(self, fg_color=BG_COLOR, corner_radius=0)
         self.dashboard_grid.pack(side="top", fill="both", expand=True, padx=15, pady=10)
         
+        self.dashboard_grid.grid_columnconfigure(0, weight=48)
+        self.dashboard_grid.grid_columnconfigure(1, weight=52)
+        self.dashboard_grid.grid_rowconfigure(0, weight=1)
+
+        self.left_column = ctk.CTkFrame(self.dashboard_grid, fg_color=BG_COLOR)
+        self.left_column.grid(row=0, column=0, sticky="nsew", padx=(0, 10))
+        self.left_column.grid_columnconfigure(0, weight=1)
+        self.left_column.grid_rowconfigure(0, weight=48) 
+        self.left_column.grid_rowconfigure(1, weight=52) 
+
+        self.setup_calc_module()
+        self.setup_vault_module()
+        self.setup_log_module()
+        self.setup_marquee_bar()
         
         threading.Thread(target=self.fetch_live_rates, daemon=True).start()
         
