@@ -107,6 +107,15 @@ class CurrencyXPO(ctk.CTk):
         calc_frame = ctk.CTkFrame(self.left_column, fg_color=PANEL_DARK, border_color="#222222", border_width=1)
         calc_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
         
+        lbl = ctk.CTkLabel(calc_frame, text="[ GLOBAL CROSS-EXCHANGE GRAPH ]", font=("Courier New", 14, "bold"), text_color=TEXT_WHITE)
+        lbl.pack(anchor="w", padx=15, pady=(10, 5))
+        
+        filter_row = ctk.CTkFrame(calc_frame, fg_color="transparent")
+        filter_row.pack(fill="x", padx=15, pady=2)
+        
+        self.search_var = tk.StringVar()
+        self.search_var.trace_add("write", lambda *args: self.filter_options())
+        
         self.search_field = ctk.CTkEntry(filter_row, textvariable=self.search_var, placeholder_text="🔍 Filter Source Dropdown...", fg_color=BG_COLOR, text_color=TEXT_WHITE, font=("Courier New", 11), height=28)
         self.search_field.pack(side="left", fill="x", expand=True, padx=(0, 5))
         
