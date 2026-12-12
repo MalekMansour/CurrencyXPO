@@ -103,6 +103,16 @@ class CurrencyXPO(ctk.CTk):
         except Exception:
             self.stats_label.configure(text="[VOLATILITY: SIMULATED]  [ACTIVE CORES: 4]  [SYNC: LOCAL]", text_color=NEON_RED)
 
+    def setup_calc_module(self):
+        calc_frame = ctk.CTkFrame(self.left_column, fg_color=PANEL_DARK, border_color="#222222", border_width=1)
+        calc_frame.grid(row=0, column=0, sticky="nsew", pady=(0, 10))
+        
+        lbl = ctk.CTkLabel(calc_frame, text="[ GLOBAL CROSS-EXCHANGE GRAPH ]", font=("Courier New", 14, "bold"), text_color=TEXT_WHITE)
+        lbl.pack(anchor="w", padx=15, pady=(10, 5))
+        
+        filter_row = ctk.CTkFrame(calc_frame, fg_color="transparent")
+        filter_row.pack(fill="x", padx=15, pady=2)
+        
         self.search_var = tk.StringVar()
         self.search_var.trace_add("write", lambda *args: self.filter_options())
         
