@@ -13,6 +13,31 @@ NEON_RED = "#FF3333"
 NEON_HIGHLIGHT = "#FFFF00"  
 PANEL_DARK = "#121212"      
 
+ALPHA3 = {
+    "USD": ("USA", "United States Dollar"), "EUR": ("EUR", "Euro Zone"), "GBP": ("GBR", "Great Britain Pound"), 
+    "JPY": ("JPN", "Japan Yen"), "CAD": ("CAN", "Canada Dollar"), "AUD": ("AUS", "Australia Dollar"), 
+    "CHF": ("CHE", "Switzerland Franc"), "CNY": ("CHN", "China Yuan"), "HKD": ("HKG", "Hong Kong Dollar"), 
+    "NZD": ("NZL", "New Zealand Dollar"), "ZAR": ("ZAF", "South Africa Rand"), "EGP": ("EGY", "Egypt Pound"), 
+    "NGN": ("NGA", "Nigeria Naira"), "KES": ("KEN", "Kenya Shilling"), "GHS": ("GHA", "Ghana Cedi"), 
+    "MAD": ("MAR", "Morocco Dirham"), "DZD": ("DZA", "Algeria Dinars"), "TND": ("TUN", "Tunisia Dinar"), 
+    "UGX": ("UGA", "Uganda Shilling"), "TZS": ("TZA", "Tanzania Shilling"), "ETB": ("ETH", "Ethiopia Birr"), 
+    "ZMW": ("ZMB", "Zambia Kwacha"), "MUR": ("MUS", "Mauritius Rupee"), "BWP": ("BWA", "Botswana Pula"), 
+    "XOF": ("WAF", "West African CFA Franc"), "XAF": ("CAF", "Central African CFA Franc"), "RWF": ("RWA", "Rwanda Franc"), 
+    "AOA": ("AGO", "Angola Kwanza"), "MZN": ("MOZ", "Mozambique Metical"), "SCR": ("SYC", "Seychelles Rupee"),
+    "SEK": ("SWE", "Sweden Krona"), "NOK": ("NOR", "Norway Krone"), "DKK": ("DNK", "Denmark Krone"), 
+    "PLN": ("POL", "Poland Zloty"), "CZK": ("CZE", "Czech Koruna"), "HUF": ("HUN", "Hungary Forint"), 
+    "RON": ("ROU", "Romania Leu"), "BGN": ("BGR", "Bulgaria Lev"), "TRY": ("TUR", "Turkey Lira"), 
+    "AED": ("ARE", "United Arab Emirates Dirham"), "SAR": ("SAU", "Saudi Arabia Riyal"), "INR": ("IND", "India Rupee"), 
+    "KRW": ("KOR", "South Korea Won"), "SGD": ("SGP", "Singapore Dollar"), "MYR": ("MYS", "Malaysia Ringgit"), 
+    "THB": ("THA", "Thailand Baht"), "IDR": ("IDN", "Indonesia Rupiah"), "PHP": ("PHL", "Philippines Peso"), 
+    "VND": ("VNM", "Vietnam Dong"), "ILS": ("ISR", "Israel Shekel"), "KWD": ("KWT", "Kuwaiti Dinar"), 
+    "QAR": ("QAT", "Qatar Riyal"), "OMR": ("OMN", "Oman Rial"), "BHD": ("BHR", "Bahrain Dinar"), 
+    "PKR": ("PAK", "Pakistan Rupee"), "BDT": ("BGD", "Bangladesh Taka"), "LKR": ("LKA", "Sri Lanka Rupee"), 
+    "TWD": ("TWN", "Taiwan New Dollar"), "MXN": ("MEX", "Mexico Peso"), "BRL": ("BRA", "Brazil Real"),
+    "ARS": ("ARG", "Argentina Peso"), "CLP": ("CHL", "Chile Peso"), "COP": ("COL", "Colombia Peso"), 
+    "PEN": ("PER", "Peru Sol"), "UYU": ("URY", "Uruguay Peso"), "CRC": ("CRI", "Costa Rica Colon"), 
+    "DOP": ("DOM", "Dominican Republic Peso"), "ISK": ("ISL", "Iceland Krona")
+}
 
 class CurrencyXPO(ctk.CTk):
     def __init__(self):
